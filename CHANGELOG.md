@@ -5,6 +5,20 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The panel and its group dropdowns hang from the topbar's measured bottom
+  instead of a fixed `--topbar-height`. A render-hook banner, such as the
+  impersonation banner, pushes the topbar down, and the panel used to cover it.
+
+### Changed
+
+- The workbench sandbox gains the `stechstudio/filament-impersonate` package
+  (dev dependency) with an impersonate action on its users table, and a second
+  seeded user to impersonate.
+
 ## [1.0.3] - 2026-11-09
 
 ### Added
