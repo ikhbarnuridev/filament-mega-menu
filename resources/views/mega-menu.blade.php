@@ -31,9 +31,9 @@
     .fmm-panel {
         position: fixed;
         inset-inline: 0;
-        top: calc(var(--topbar-height, 4rem) + 0.5rem);
+        top: calc(var(--fmm-topbar-bottom, var(--topbar-height, 4rem)) + 0.5rem);
         z-index: 40;
-        max-height: calc(100dvh - var(--topbar-height, 4rem) - 0.5rem);
+        max-height: calc(100dvh - var(--fmm-topbar-bottom, var(--topbar-height, 4rem)) - 0.5rem);
         overflow-y: auto;
         border-radius: var(--radius-lg, 0.5rem);
         background-color: var(--color-white);
@@ -198,7 +198,7 @@
        in the same place. floating-ui writes the position inline, so this needs
        !important; the scope keeps the user menu and table filters untouched. */
     .fi-topbar-nav-groups .fi-dropdown-panel {
-        top: calc(var(--topbar-height, 4rem) + 0.5rem) !important;
+        top: calc(var(--fmm-topbar-bottom, var(--topbar-height, 4rem)) + 0.5rem) !important;
     }
 
     /* The bar lets its groups wrap, so a group that does not fit lands on a
@@ -278,12 +278,14 @@
     x-data="{
         open: false,
         nav: null,
+        topbar: null,
         columns: [],
 
         init() {
             try {
                 // One topbar per page, and this item lives inside it.
-                this.nav = this.$root.closest('.fi-topbar')?.querySelector('.fi-topbar-nav-groups') ?? null;
+                this.topbar = this.$root.closest('.fi-topbar');
+                this.nav = this.topbar?.querySelector('.fi-topbar-nav-groups') ?? null;
 
                 if (! this.nav) {
                     return;
@@ -309,6 +311,12 @@
         // The panel is as wide as the topbar navigation it hangs from, not the
         // viewport. Read fresh every time: the bar reflows as items wrap.
         measureBounds() {
+            // The topbar sits below any render-hook banner (e.g. impersonation), so
+            // its real bottom is what the panels must hang from, not a fixed height.
+            if (this.topbar) {
+                document.documentElement.style.setProperty('--fmm-topbar-bottom', `${Math.round(this.topbar.getBoundingClientRect().bottom)}px`);
+            }
+
             if (! this.nav.getClientRects().length) {
                 return;
             }

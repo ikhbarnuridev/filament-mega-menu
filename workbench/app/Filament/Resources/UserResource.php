@@ -7,6 +7,7 @@ namespace Workbench\App\Filament\Resources;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use STS\FilamentImpersonate\Actions\Impersonate;
 use Workbench\App\Filament\Resources\UserResource\Pages\ListUsers;
 use Workbench\App\Models\User;
 
@@ -22,10 +23,14 @@ class UserResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->columns([
-            TextColumn::make('name')->searchable(),
-            TextColumn::make('email')->searchable(),
-        ]);
+        return $table
+            ->columns([
+                TextColumn::make('name')->searchable(),
+                TextColumn::make('email')->searchable(),
+            ])
+            ->recordActions([
+                Impersonate::make(),
+            ]);
     }
 
     public static function getPages(): array

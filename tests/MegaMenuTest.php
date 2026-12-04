@@ -145,6 +145,15 @@ it('lets the panel links follow the panel spa mode', function () {
         ->and($html)->toContain('x-on:click="open = false"');
 });
 
+it('hangs the panel from the measured topbar bottom, not a fixed height', function () {
+    // A render-hook banner (e.g. impersonation) pushes the topbar down; a fixed
+    // 4rem offset would put the panel over the bar.
+    $html = (string) FilamentView::renderHook(PanelsRenderHook::TOPBAR_LOGO_AFTER);
+
+    expect($html)->toContain('--fmm-topbar-bottom')
+        ->and($html)->toContain('this.topbar.getBoundingClientRect().bottom');
+});
+
 it('removes the bar beside the first row instead of folding it after paint', function () {
     $html = (string) FilamentView::renderHook(PanelsRenderHook::TOPBAR_LOGO_AFTER);
 
