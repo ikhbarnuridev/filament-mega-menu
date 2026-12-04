@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-04
+
 ### Fixed
 
 - The panel and its group dropdowns hang from the topbar's measured bottom
@@ -94,6 +96,7 @@ First release.
 - On a desktop-width screen the panel matches the width of the topbar navigation
   it hangs from; below that it spans the viewport.
 
+[1.0.4]: https://github.com/ikhbarnuridev/filament-mega-menu/releases/tag/v1.0.4
 [1.0.3]: https://github.com/ikhbarnuridev/filament-mega-menu/releases/tag/v1.0.3
 [1.0.2]: https://github.com/ikhbarnuridev/filament-mega-menu/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ikhbarnuridev/filament-mega-menu/releases/tag/v1.0.1
